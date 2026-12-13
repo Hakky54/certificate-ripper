@@ -34,7 +34,7 @@ class MySQLClientRunnableIT {
 
     @Test
     void shouldPrintCertificates() throws IOException {
-        URL dockerComposeFile = MySQLClientRunnableIT.class.getClassLoader().getResource("docker-compose/mysql/docker-compose.yaml");
+        URL dockerComposeFile = MySQLClientRunnableIT.class.getClassLoader().getResource("docker/mysql/docker-compose.yaml");
         assertThat(dockerComposeFile).isNotNull();
 
         ConsoleCaptor consoleCaptor = new ConsoleCaptor();
