@@ -60,29 +60,27 @@ public final class RdpClientRunnable implements ClientRunnable {
             socket.setSoTimeout(timeout);
             socket.connect(new InetSocketAddress(uri.getHost(), port), timeout);
 
-            boolean tlsAccepted;
-            try(OutputStream out = socket.getOutputStream();
-                DataInputStream in = new DataInputStream(socket.getInputStream())) {
+            OutputStream out = socket.getOutputStream();
+            DataInputStream in = new DataInputStream(socket.getInputStream());
 
-                out.write(CONNECTION_REQUEST);
-                out.flush();
+            out.write(CONNECTION_REQUEST);
+            out.flush();
 
-                byte[] header = new byte[4];
-                in.readFully(header);
-                int length = ((header[2] & 0xFF) << 8) | (header[3] & 0xFF);
-                if (length < 12) {
-                    LOGGER.debug("Received an invalid RDP response.");
-                    return;
-                }
+            byte[] header = new byte[4];
+            in.readFully(header);
+            int length = ((header[2] & 0xFF) << 8) | (header[3] & 0xFF);
+            if (length < 12) {
+                LOGGER.debug("Received an invalid RDP response.");
+                return;
+            }
 
-                byte[] body = new byte[length - 4];
-                in.readFully(body);
+            byte[] body = new byte[length - 4];
+            in.readFully(body);
 
-                tlsAccepted = body.length > 1
+            boolean tlsAccepted = body.length > 1
                         && (body[1] & 0xFF) == X224_CONNECTION_CONFIRM
                         && body.length > 7
                         && (body[7] & 0xFF) == NEGOTIATION_RESPONSE;
-            }
 
             if (!tlsAccepted) {
                 LOGGER.debug("The server does not support TLS or refuses to connect.");
