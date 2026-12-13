@@ -102,7 +102,7 @@ public class CertificateRipperClient {
             case "imaps" -> ImapClientRunnable.getInstance();
             case "pop3s" -> Pop3ClientRunnable.getInstance();
             case "ldaps" -> SSLSocketClientRunnable.getLdapsInstance();
-            case "redis" -> SSLSocketClientRunnable.getRedisInstance();
+            case "rediss" -> SSLSocketClientRunnable.getRedisInstance();
             case "mqtts" -> SSLSocketClientRunnable.getMqttsInstance();
             case "amqps" -> SSLSocketClientRunnable.getAmqpsInstance();
             case "nntps" -> SSLSocketClientRunnable.getNntpsInstance();
