@@ -30,9 +30,20 @@ A CLI tool to extract server certificates
   - ftps (File Transfer Protocol Secure)
   - smtps (Simple Mail Transfer Protocol Secure)
   - imaps (Internet Message Access Protocol Secure)
+  - pop3s (Post Office Protocol Secure)
+  - ldaps (Lightweight Directory Access Protocol Secure)
+  - nntps (Network News Transfer Protocol Secure)
+  - ircs (Internet Relay Chat Secure)
+  - sips (Session Initiation Protocol Secure)
+  - xmpps (Extensible Messaging and Presence Protocol Secure)
+  - mqtts (MQTT Secure)
+  - amqps (Advanced Message Queuing Protocol Secure)
+  - rdp (Remote Desktop Protocol)
   - Database:
     - PostgreSQL
     - MySQL
+    - MongoDB
+    - Redis
 
 ## Installing
 

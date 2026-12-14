@@ -15,42 +15,18 @@
  */
 package nl.altindag.crip.client.imap;
 
+import nl.altindag.crip.client.base.MailClientRunnable;
 import nl.altindag.ssl.model.ClientConfig;
-import nl.altindag.ssl.util.ClientRunnable;
-import nl.altindag.sude.Logger;
-import nl.altindag.sude.LoggerFactory;
 import org.apache.commons.net.SocketClient;
 import org.apache.commons.net.imap.AuthenticatingIMAPClient;
 
-import java.io.IOException;
-import java.net.URI;
-import java.time.Duration;
+public final class ImapClientRunnable extends MailClientRunnable {
 
-public final class ImapClientRunnable implements ClientRunnable {
-
-    private static final Logger LOGGER = LoggerFactory.getLogger(ImapClientRunnable.class);
     private static final ImapClientRunnable INSTANCE = new ImapClientRunnable();
 
     @Override
-    public void run(ClientConfig clientConfig, URI uri) {
-        SocketClient client = new AuthenticatingIMAPClient(true, clientConfig.getSslFactory().getSslContext());
-        clientConfig.getProxy().ifPresent(client::setProxy);
-        clientConfig.getTimeout()
-                .map(Duration::toMillis)
-                .map(Long::intValue)
-                .ifPresent(client::setDefaultTimeout);
-
-        try {
-            client.connect(uri.getHost(), uri.getPort());
-        } catch (Exception e) {
-            LOGGER.debug(String.format("Could not connect to %s:%d", uri.getHost(), uri.getPort()), e);
-        } finally {
-            try {
-                client.disconnect();
-            } catch (IOException e) {
-                LOGGER.debug(String.format("Could not disconnect from %s:%d", uri.getHost(), uri.getPort()), e);
-            }
-        }
+    public SocketClient getClient(ClientConfig clientConfig) {
+        return new AuthenticatingIMAPClient(true, clientConfig.getSslFactory().getSslContext());
     }
 
     public static ImapClientRunnable getInstance() {

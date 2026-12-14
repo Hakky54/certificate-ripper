@@ -34,7 +34,7 @@ class FtpClientRunnableIT {
 
     @Test
     void shouldPrintCertificates() throws IOException, InterruptedException {
-        URL dockerComposeFile = FtpClientRunnableIT.class.getClassLoader().getResource("docker-compose/ftp/docker-compose.yaml");
+        URL dockerComposeFile = FtpClientRunnableIT.class.getClassLoader().getResource("docker/ftp/docker-compose.yaml");
         assertThat(dockerComposeFile).isNotNull();
 
         ConsoleCaptor consoleCaptor = new ConsoleCaptor();

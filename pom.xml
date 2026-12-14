@@ -42,6 +42,7 @@
         <version.junit>5.14.5</version.junit>
         <version.assertj-core>3.27.7</version.assertj-core>
         <version.awaitility>4.4.0</version.awaitility>
+        <version.testcontainers>2.0.5</version.testcontainers>
         <version.consolecaptor>1.0.4</version.consolecaptor>
         <version.logcaptor>2.13.0</version.logcaptor>
         <version.ssl-server>1.0.9</version.ssl-server>
@@ -119,6 +120,12 @@
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+            <version>${version.junit}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-engine</artifactId>
             <version>${version.junit}</version>
             <scope>test</scope>
@@ -151,6 +158,18 @@
             <groupId>org.awaitility</groupId>
             <artifactId>awaitility</artifactId>
             <version>${version.awaitility}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers</artifactId>
+            <version>${version.testcontainers}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-junit-jupiter</artifactId>
+            <version>${version.testcontainers}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
