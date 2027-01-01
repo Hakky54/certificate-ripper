@@ -67,6 +67,8 @@ The executables are available for download in the [Releases](https://github.com/
   - Run `nix-shell -p certificate-ripper` or add `pkgs.certificate-ripper` to your `configuration.nix` file
 - [Sourceforge](https://sourceforge.net/projects/certificate-ripper.mirror/)
 - Windows
+  - [Winget](https://winstall.app/apps/Hakky54.CertificateRipper)
+    - Run `winget install -e --id "Hakky54.CertificateRipper"`
   - [Chocolatey](https://community.chocolatey.org/packages/crip) 🍫 
     - Run `choco install crip`
   - [Scoop](https://scoop.sh/#/apps?q=crip&p=1) 🍨
